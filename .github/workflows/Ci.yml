@@ -18,5 +18,8 @@ jobs:
       # 3. Fetch the repository code onto the runner
       - name: Checkout Code
         uses: actions/checkout@7.0.1
-
+      - run: gh actions-lock --verify
+      env:
+      GH_TOKEN: ${{ github.token }}
+      GH_ACTIONS_LOCK_GITHUB_COM_TOKEN: ${{ secrets.ACTIONS_LOCK_GITHUB_COM_TOKEN }}
  
